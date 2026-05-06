@@ -1,0 +1,114 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Peta Persebaran Hotel Manado</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial;
+      }
+
+      .header {
+        background: linear-gradient(90deg, #1e3c72, #2a5298);
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      #map {
+        height: calc(100vh - 70px);
+      }
+
+      .legend {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        display: inline-block;
+        border-radius: 50%;
+      }
+
+      .blue {
+        background: blue;
+      }
+      .green {
+        background: green;
+      }
+      .red {
+        background: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="header">
+      🏨 PETA PERSEBARAN HOTEL BINTANG 3–5 DI KOTA MANADO
+    </div>
+
+    <div id="map"></div>
+
+    <div class="legend">
+      <b>Keterangan:</b><br />
+      <span class="dot blue"></span> Bintang 3<br />
+      <span class="dot green"></span> Bintang 4<br />
+      <span class="dot red"></span> Bintang 5
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+      var map = L.map("map").setView([1.48, 124.84], 13);
+
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "OpenStreetMap",
+      }).addTo(map);
+
+      // DATA HOTEL (manual)
+      var hotels = [
+        ["Four Points", 1.4704, 124.83099, 4],
+        ["Ibis", 1.47353, 124.83326, 3],
+        ["Biz", 1.48206, 124.8354, 3],
+        ["Whiz", 1.48172, 124.83348, 3],
+        ["Aryaduta", 1.48842, 124.83747, 4],
+        ["Swiss", 1.48897, 124.8464, 4],
+        ["Gran Puri", 1.45908, 124.8374, 4],
+        ["Peninsula", 1.49146, 124.84425, 5],
+      ];
+
+      hotels.forEach(function (h) {
+        var warna;
+        if (h[3] == 3) warna = "blue";
+        else if (h[3] == 4) warna = "green";
+        else warna = "red";
+
+        var icon = new L.Icon({
+          iconUrl:
+            "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-" +
+            warna +
+            ".png",
+          shadowUrl:
+            "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
+          iconSize: [25, 41],
+          iconAnchor: [12, 41],
+        });
+
+        var marker = L.marker([h[1], h[2]], { icon: icon }).addTo(map);
+
+        marker.bindTooltip(h[0]);
+        marker.bindPopup("<b>" + h[0] + "</b><br>Bintang: " + h[3]);
+      });
+    </script>
+  </body>
+</html>
